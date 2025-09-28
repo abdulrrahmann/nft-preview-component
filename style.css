@@ -1,0 +1,151 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+
+:root {
+  /* Colors */
+  --main-background: hsl(217, 54%, 11%);
+  --card-background: hsl(216, 50%, 16%);
+  --white: hsl(0, 0%, 100%);
+  --blue-500: hsl(215, 51%, 70%);
+  --blue-800: hsl(215, 32%, 27%);
+  --cyan-400: hsl(178, 100%, 50%);
+
+  /* font  */
+  --font-p: 18px;
+  --font-family: "Outfit", sans-serif;
+  --light-font: 300;
+  --medium-font: 400;
+  --bold-font: 600;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--main-background);
+  color: var(--white);
+  font-family: var(--font-family);
+  font-size: var(--font-p);
+  font-weight: var(--light-font);
+}
+
+.card {
+  width: 350px;
+  background-color: var(--card-background);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.card .image-container {
+  margin-bottom: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+
+  position: relative;
+}
+
+.card .image-container .hover-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 5px);
+  z-index: 1;
+  transition: background 0.6s ease-in-out;
+}
+
+.card .image-container .hover-background:hover {
+  background-color: hsla(178, 100%, 50%, 0.401);
+}
+
+.card .image-container .hover-background img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 35px;
+  transition: all 0.6s ease-in-out;
+  opacity: 0;
+}
+
+.card .image-container .hover-background:hover img {
+  opacity: 1;
+}
+
+.card .image-container img {
+  width: 100%;
+}
+
+.card .card-title {
+  font-weight: var(--bold-font);
+  font-size: 18px;
+  transition: color 0.6s ease-in-out;
+}
+
+.card .card-title:hover {
+  color: var(--cyan-400);
+}
+
+.card .card-description {
+  color: var(--blue-500);
+  font-size: 14px;
+  margin-block: 15px;
+}
+
+.card .row {
+  padding-block: 15px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid hsla(215, 52%, 70%, 0.277);
+}
+
+.card .row .left,
+.card .row .right {
+  font-size: 14px;
+  font-weight: var(--medium-font);
+  display: flex;
+  gap: 5px;
+  width: 45%;
+  align-items: center;
+}
+
+.card .row .left {
+  color: var(--cyan-400);
+  justify-content: start;
+    font-weight: var(--bold-font);
+
+}
+
+.card .row .right {
+  color: var(--blue-500);
+  justify-content: end;
+}
+
+.card .footer {
+  margin-block: 15px;
+  font-size: 14px;
+  color: var(--blue-500);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.card .footer img {
+  width: 25px;
+  border: 1px solid var(--white);
+  border-radius: 50%;
+}
+
+.card .footer p span {
+  color: var(--white);
+  transition: color 0.6s ease-in-out;
+}
+
+.card .footer p span:hover {
+  color: var(--cyan-400);
+}
